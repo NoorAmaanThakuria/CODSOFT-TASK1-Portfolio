@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --accent: #38bdf8;
+            --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMATED BACKGROUND --- */
+        .blob {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: var(--gradient);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.15;
+            animation: move 25s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(80%, 40%); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- HERO SECTION --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        /* --- SECTIONS --- */
+        .container {
+            padding: 100px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-card:hover { transform: rotate(-2deg); }
+
+        .profile-card img {
+            width: 100%;
+            border-radius: 20px;
+            display: block;
+        }
+
+        /* --- SKILLS --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .skill-badge {
+            background: var(--card-bg);
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            transition: 0.3s;
+        }
+
+        .skill-badge:hover {
+            background: var(--accent);
+            color: var(--bg);
+            transform: translateY(-5px);
+        }
+
+        /* --- PROJECT CARDS --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .btn {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover { opacity: 0.9; transform: scale(1.05); }
+
+        /* --- REVEAL ANIMATION --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob"></div>
+
+    <nav>
+        <div class="logo">WEBDEVLOP<span>ER</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="resume.pdf" class="btn" style="padding: 8px 20px;">Resume</a>
+    </nav>
+
+    <header>
+        <h1 class="hero-h1">Creative Developer</h1>
+        <p style="color: var(--text-dim); font-size: 1.2rem;">Building digital products, brands, and experience.</p>
+        <br>
+        <a href="#projects" class="btn">Explore My Work</a>
+    </header>
+
+    <section id="about" class="container reveal">
+        <div class="about-grid">
+            <div class="profile-card">
+                <img src="profile.jpeg" alt="My Profile">
+            </div>
+            <div>
+                <h2 class="section-title" style="text-align: left;">About Me</h2>
+                <p>Hello! I'm <b>Noor Amaan</b> developer who loves blending art with code. I specialize in building highly interactive and performant web applications that leave a lasting impression.</p>
+                <br>
+                <p>I believe that every pixel matters and every interaction should feel natural.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="container reveal">
+        <h2 class="section-title">My Toolbox</h2>
+        <div class="skills-container">
+            <div class="skill-badge">HTML5</div>
+            <div class="skill-badge">CSS3</div>
+            <div class="skill-badge">C</div>
+            <div class="skill-badge">C++</div>
+            <div class="skill-badge">UI/UX Design</div>
+        </div>
+    </section>
+
+    <section id="projects" class="container reveal">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="project-grid">
+            <div class="card">
+                <h3>01. Nexus Dashboard</h3>
+                <p style="color: var(--text-dim); margin: 15px 0;">A full-scale analytics platform with real-time data visualization.</p>
+                <a href="#" style="color: var(--accent); text-decoration: none;">View Case Study →</a>
+            </div>
+            <div class="card">
+                <h3>02. Ether E-Commerce</h3>
+                <p style="color: var(--text-dim); margin: 15px 0;">A modern shopping experience built with React and Stripe integration.</p>
+                <a href="#" style="color: var(--accent); text-decoration: none;">View Case Study →</a>
+            </div>
+            <div class="card">
+                <h3>03. Aura App</h3>
+                <p style="color: var(--text-dim); margin: 15px 0;">A lifestyle and wellness tracking app focused on minimal design.</p>
+                <a href="#" style="color: var(--accent); text-decoration: none;">View Case Study →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container reveal" style="text-align: center;">
+        <h2 class="section-title">Get In Touch</h2>
+        <p style="margin-bottom: 30px;">Ready to start a project or just want to say hi?</p>
+        <a href="mailto:hello@example.com" class="btn">Say Hello</a>
+        <div style="margin-top: 40px; font-size: 1.5rem;">
+            <i class="fab fa-github" style="margin: 0 15px; cursor: pointer;"></i>
+            <i class="fab fa-linkedin" style="margin: 0 15px; cursor: pointer;"></i>
+            <i class="fab fa-twitter" style="margin: 0 15px; cursor: pointer;"></i>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; border-top: 1px solid var(--glass-border);">
+        <p>&copy; 2026 CreativeDev. Handcrafted with &hearts;</p>
+    </footer>
+
+    <script>
+        // --- SCROLL REVEAL ANIMATION ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // Run once on load to show elements already in view
+        reveal();
+
+        // --- MOUSE MOVE EFFECT FOR CARDS ---
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // --- SMOOTH LOGO REVEAL ---
+        window.addEventListener('load', () => {
+            document.querySelector('.hero-h1').style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
